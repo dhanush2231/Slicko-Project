@@ -1,0 +1,32 @@
+Slicko-Pop/
+├── .env                         # VITE_THEME, non-secret
+├── .env.example                 # Gateway base URL configuration
+├── index.html                   # Vite entry document
+├── package.json                 # Dependencies/scripts
+├── package-lock.json            # Dependency lock
+├── vite.config.js               # React plugin
+├── README.md                    # Run instructions
+├── public/
+│   └── images/                  # Bundled .webp product/hero assets
+├── src/
+│   ├── main.jsx                 # React root, router and provider
+│   ├── App.jsx                  # Header, auth, routes, guards, footer
+│   ├── core/
+│   │   ├── api.js               # Gateway adapter (integration scaffold)
+│   │   ├── model.js             # Sample data, money, search, quote rules
+│   │   └── store.jsx            # React Context and demo state
+│   ├── features/
+│   │   ├── Customer.jsx         # Customer screens and shopping journey
+│   │   └── Portal.jsx           # Seller and admin screens
+│   ├── shared/
+│   │   └── ui.jsx                # Cards, dialogs, badges and empty states
+│   └── styles/
+│       └── main.css              # Theme-specific responsive design
+├── tests/
+│   └── model.test.js            # Six model tests
+└── docs/
+    ├── Frontend-Documentation.md
+    ├── Frontend-Structure.txt
+    └── Validation.md
+
+No database, backend source or installed node_modules is included.

@@ -1,0 +1,9 @@
+import React from 'react';
+import {Link} from 'react-router-dom';
+import {money,delivery,labels} from '../core/model';
+import {useShop} from '../core/store';
+export const Badge=({children})=><span className="badge">{children}</span>;
+export const Empty=({title='Nothing here yet',children})=><div className="empty"><div className="empty-icon">✦</div><h2>{title}</h2>{children||<Link className="btn" to="/products">Explore products</Link>}</div>;
+export function Card({p}){const s=useShop(),d=delivery(p,s.pin);return <article className="product"><div className="product-image"><Link to={'/products/'+p.slug}><img src={p.image} alt={p.name}/></Link><button className="heart" aria-label="Toggle wishlist" onClick={()=>s.toggle(p)}>{s.wishlist.includes(p.sku)?'♥':'♡'}</button>{d.available&&<span className="image-badge">⚡ {d.eta}</span>}</div><div className="product-body"><small>{p.category} · {p.seller}</small><Link to={'/products/'+p.slug}><h3>{p.name}</h3></Link><div className="price">{money(p.pricePaise)} <del>{money(p.mrpPaise)}</del></div><div className="product-meta"><span>★ {p.rating.toFixed(1)}</span><span>⌖ {p.pins.includes(s.pin)?p.distance+' km':'National seller'}</span></div><div className="row"><small className={d.available?'green':''}>{d.available?money(d.feePaise)+' fast delivery':d.eta}</small><button className="icon-btn" onClick={()=>s.add(p)} disabled={!p.stock} aria-label="Add to cart">＋</button></div></div></article>}
+export const Status=({value})=><Badge>{labels(value)}</Badge>;
+export function Dialog({title,onClose,children}){return <div className="overlay" onClick={onClose}><section role="dialog" aria-modal="true" aria-label={title} className="dialog" onClick={e=>e.stopPropagation()}><div className="row"><h2>{title}</h2><button className="secondary" onClick={onClose}>✕</button></div>{children}</section></div>}
